@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Influencer Ad Matcher</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">AI Influencer Campaign Builder</p>
+      <h1>광고 내용에 맞는 인플루언서를 추천하고 제안서/대본까지 생성</h1>
+      <p>SQLite + FastAPI 기반 MVP입니다. OPENAI_API_KEY가 없으면 규칙 기반 fallback으로 동작합니다.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. 원하는 광고 내용 입력</h2>
+        <form id="campaign-form">
+          <label>제품명<input name="product_name" required placeholder="예: 비건 수분 크림" value="비건 수분 크림" /></label>
+          <label>광고 목표<textarea name="ad_goal" required placeholder="예: 20대 여성에게 자연스러운 후기형 릴스로 구매 전환">20대 여성에게 자연스러운 후기형 릴스로 제품 인지도를 높이고 구매 전환까지 유도하고 싶습니다.</textarea></label>
+          <label>타깃<input name="target_audience" placeholder="예: 20~34세 여성, 민감성 피부" value="20~34세 여성, 민감성 피부와 클린뷰티에 관심 있는 소비자" /></label>
+          <label>제품 카테고리<input name="product_category" placeholder="예: beauty / food / tech" value="beauty" /></label>
+          <label>예산<input name="budget" placeholder="예: 300만원 이하" value="300만원 이하" /></label>
+          <label>선호 플랫폼<input name="preferred_platform" placeholder="instagram / youtube / tiktok" value="instagram" /></label>
+          <label>필수 조건<textarea name="required_conditions" placeholder="예: 광고 표기 가능, 릴스 제작 경험, 서울권">광고 표기 가능, 릴스 제작 경험 보유, 제품 사용 장면 필수 포함, 과장된 효능 표현 금지</textarea></label>
+          <button type="submit">캠페인 생성 & 추천 받기</button>
+        </form>
+      </section>
+
+      <section id="recommendations-section" class="card" hidden>
+        <h2>2. 추천 인플루언서</h2>
+        <div id="campaign-info" class="muted"></div>
+        <div id="recommendations" class="grid"></div>
+      </section>
+
+      <section id="brief-section" class="card" hidden>
+        <h2>3. 광고 상세 내용 입력</h2>
+        <textarea id="detail-brief" placeholder="선택한 인플루언서에게 전달할 세부 가이드, 필수 멘트, 금지 표현, 업로드 일정 등을 적어주세요.">필수 멘트: 끈적임 없이 촉촉한 데일리 수분 크림
+필수 장면: 세안 후 제품을 바르는 장면, 메이크업 전 사용 장면
+금지 표현: 피부 질환 치료, 즉각적인 미백/주름 개선 단정 표현
+업로드 형태: 30~45초 릴스 1건 + 스토리 2컷
+CTA: 프로필 링크 또는 상세 페이지에서 확인해 주세요.</textarea>
+        <button id="save-brief">상세 내용 저장</button>
+        <button id="generate-assets">최종 제안서/대본 생성</button>
+      </section>
+
+      <section id="assets-section" class="card" hidden>
+        <h2>4. 생성 결과</h2>
+        <div id="assets"></div>
+      </section>
+
+      <section id="influencer-db-section" class="card secondary" hidden>
+        <h2>인플루언서 DB</h2>
+        <p class="muted">샘플 데이터가 자동 등록됩니다. 프로필 URL을 가진 인플루언서는 API로 크롤링하여 특장점 캐시를 갱신할 수 있습니다.</p>
+        <div id="influencers" class="grid"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
